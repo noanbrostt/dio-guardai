@@ -38,7 +38,7 @@ A skill **`security-study-path`** responde à dúvida que vem depois de resolver
 
 ## 🚀 Como rodar
 
-1. **Instale o Hermes**, o harness usado nas aulas, pela [documentação oficial](https://hermes-agent.nousresearch.com/docs). Outros harnesses que leem `AGENTS.md` também servem, como o [Claude Code](https://code.claude.com/docs).
+1. **Instale o Claude Code**, o harness escolhido para este projeto, pela [documentação oficial](https://code.claude.com/docs). Nas aulas, a Expert usa o [Hermes](https://hermes-agent.nousresearch.com/docs). Como o agente segue o padrão `AGENTS.md`, outros harnesses compatíveis também servem.
 2. **Baixe o projeto e entre na pasta:**
 
    ```
@@ -49,7 +49,7 @@ A skill **`security-study-path`** responde à dúvida que vem depois de resolver
 3. **Inicie o agente nessa mesma pasta:**
 
    ```
-   hermes
+   claude
    ```
 
 > ⚠️ Aberto em outra pasta, o harness não encontra o `AGENTS.md`, e o agente não carrega a especialização.
@@ -70,11 +70,17 @@ A skill **`security-study-path`** responde à dúvida que vem depois de resolver
 python lab/test_login.py -v
 ```
 
+![Cinco testes passando no terminal](docs/evidencias/print-5-testes.png)
+
+Na análise do `app.py`, o agente fecha com o relatório padrão:
+
+![Relatório do agente com impacto, probabilidade e severidade](docs/evidencias/print-1-analise-app-relatorio.png)
+
 **O comportamento do agente.** No cenário do servidor, o primeiro teste mostrou o agente recomendando ajustes cedo demais. Depois de uma mudança no `SKILL.md`, ele passou a perguntar primeiro:
 
-> **Para que você usa esse servidor e quais serviços rodam nele hoje (por exemplo: SSH, um site, um banco de dados)?**
+![Agente pergunta o contexto do servidor antes de sugerir ajustes](docs/evidencias/print-3-servidor-contexto.png)
 
-As respostas completas, com o antes e o depois, estão em [`docs/evidencias/`](docs/evidencias/README.md). Foram registradas no Claude Code.
+Todos os prints e as respostas completas, com o antes e o depois, estão em [`docs/evidencias/`](docs/evidencias/README.md).
 
 ---
 
